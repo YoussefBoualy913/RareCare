@@ -9,8 +9,9 @@ use  App\Http\Controllers\Controller;
 class PatientController extends Controller
 {
     public function index()
-    {
-        return response()->json(Patient::all(), 200);
+    {   
+        echo "hhh";
+        // return response()->json(Patient::all(), 200);
     }
 
     
@@ -18,12 +19,13 @@ class PatientController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|unique:patients,email',
+            'email' => 'email|unique:patients,email',
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:male,female',
             'phone' => 'nullable|string|max:20',
             'address' => 'required|string',
-            'password' => 'required|string|min:8|confirmed'
+            'medical_condition' => 'required|string',
+            'password' => 'required|string|min:8'
         ]);
 
         $Patient = Patient::create($request->all());

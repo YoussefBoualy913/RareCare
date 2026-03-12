@@ -7,5 +7,3 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-include(__DIR__.'/Api/api.php');
-
