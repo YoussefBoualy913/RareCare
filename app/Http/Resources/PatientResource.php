@@ -14,6 +14,14 @@ class PatientResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'name'       => $this->name,
+            'email'      => $this->email,
+            'phone'      => $this->phone,
+            'address'      => $this->address,
+            'date_of_birth'      => $this->date_of_birth,
+            'medical_condition'         => $this->medical_condition,
+            'created_at' => $this->created_at->format('d/m/Y'),
+        ];
     }
 }

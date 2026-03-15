@@ -5,68 +5,50 @@ namespace App\Http\Controllers\Api;
 use App\Models\Patient;
 use Illuminate\Http\Request;
 use  App\Http\Controllers\Controller;
+use App\Http\Requests\StorePatientRequest;
+use App\Http\Requests\UpdatePatientRequest;
+use App\Http\Resources\PatientResource;
+use Illuminate\Support\Facades\Http;
 
 class PatientController extends Controller
 {
     public function index()
     {   
-        echo "hhh";
-        // return response()->json(Patient::all(), 200);
+        // echo php_ini_loaded_file();
+    //   echo ini_get('curl.cainfo');
+    //   echo ini_get('openssl.cafile');
+    //    $response = Http::get("https://google.com");
+    //    dd($response->status());
+        $patient = Patient::all();
+        return PatientResource::collection($patient);
     }
 
     
-    public function store(Request $request)
+    public function store(StorePatientRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'email|unique:patients,email',
-            'date_of_birth' => 'required|date',
-            'gender' => 'required|in:male,female',
-            'phone' => 'nullable|string|max:20',
-            'address' => 'required|string',
-            'medical_condition' => 'required|string',
-            'password' => 'required|string|min:8'
-        ]);
-
-        $Patient = Patient::create($request->all());
-        return response()->json($Patient, 201);
+        $Patient = Patient::create($request->validated());
+        return new PatientResource($Patient);
     }
 
    
-    public function show($id)
+    public function show(Patient $patient)
     {
-        $Patient = Patient::find($id);
-
-        if (!$Patient) {
-            return response()->json(['message' => 'Patient non trouvé'], 404);
-        }
-
-        return response()->json($Patient, 200);
+        return new PatientResource($patient);
     }
 
     
-    public function update(Request $request, $id)
+    public function update(UpdatePatientRequest $request, Patient $patient)
     {
-        $Patient = Patient::find($id);
 
-        if (!$Patient) {
-            return response()->json(['message' => 'Patient non trouvé'], 404);
-        }
-
-        $Patient->update($request->all());
-        return response()->json($Patient, 200);
+        $patient->update($request->validated());
+        return new PatientResource($patient);
     }
 
    
-    public function destroy($id)
+    public function destroy(Patient $patient)
     {
-        $Patient = Patient::find($id);
 
-        if (!$Patient) {
-            return response()->json(['message' => 'Patient non trouvé'], 404);
-        }
-
-        $Patient->delete();
-        return response()->json(['message' => 'Patient supprimé'], 200);
+        $patient->delete();
+        return new PatientResource($patient);
     }
 }
