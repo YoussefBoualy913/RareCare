@@ -5,15 +5,15 @@ use App\Models\Patient;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 
-class GeminiService
+class AiService
 {
     protected $apiKey;
     protected $apiUrl;
 
     public function __construct()
     {
-        $this->apiKey = env('GEMINI_API_KEY');
-        $this->apiUrl = "https://generativelanguage.googleapis.com/v1beta";
+        $this->apiKey = config('services.groq.key');
+        $this->apiUrl = config('services.groq.url');
     }
 
     public function genererResume(Patient $patient)
@@ -21,7 +21,7 @@ class GeminiService
         $age = Carbon::parse($patient->date_of_birth)->age;
         $prompt = "
         Tu es un assistant médical professionnel.
-        Génère un résumé médical clair et professionnel
+        Génère un résumé médical en bref clair et professionnel
         en français basé sur ces informations :
             
             PATIENT :
@@ -35,18 +35,21 @@ class GeminiService
             // return response()->json($age);
           
 
-        $response = Http::timeout(60)->post(
-            "{$this->apiUrl}/models/gemini-2.0-flash:generateContent?key={$this->apiKey}",
-            [
-                'contents' => [
-                    [
-                        'parts' => [
-                            ['text' => $prompt]
-                        ]
-                    ]
-                ]
-            ]
-        );
+       $response = Http::timeout(60)
+         ->withHeaders([
+             'Authorization' => "Bearer {$this->apiKey}",
+             'Content-Type'  => 'application/json',
+        ])
+         ->post("{$this->apiUrl}/chat/completions", [
+            'model'    => 'llama-3.3-70b-versatile',
+            'messages' => [
+              [
+                'role'    => 'user',
+                'content' => $prompt
+              ]
+          ],
+          'max_tokens' => 1024,
+       ]);
 
 
         if (!$response->successful()) {
@@ -54,10 +57,10 @@ class GeminiService
 
         }
 
-      $data = $response->json();
+     $data = $response->json();
 
-      return $data['candidates'][0]['content']['parts'][0]['text']
-         ?? "Résumé non généré";
+     return $data['choices'][0]['message']['content']
+    ?? "Résumé non généré";
 
         // return $response->json()['candidates'][0]['content']['parts'][0]['text'];
     }

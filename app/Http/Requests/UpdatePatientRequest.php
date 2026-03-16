@@ -22,14 +22,14 @@ class UpdatePatientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'email' => 'email|unique:patients,email',
-            'date_of_birth' => 'required|date',
-            'gender' => 'required|in:male,female',
-            'phone' => 'nullable|string|max:20',
-            'address' => 'required|string',
-            'medical_condition' => 'required|string',
-            'password' => 'required|string|min:8'
+            'name' => 'sometimes|required|string|max:255',
+            'email' => 'sometimes|email|unique:patients,email',
+            'date_of_birth' => 'sometimes|required|date',
+            'gender' => 'sometimes|required|in:male,female',
+            'phone' => 'sometimes|nullable|string|max:20',
+            'address' => 'sometimes|required|string',
+            'medical_condition' => 'sometimes|required|string',
+            'password' => 'sometimes|required|string|min:8'
         ];
     }
 }

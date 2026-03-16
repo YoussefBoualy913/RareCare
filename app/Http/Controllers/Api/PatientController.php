@@ -26,8 +26,8 @@ class PatientController extends Controller
     
     public function store(StorePatientRequest $request)
     {
-        $Patient = Patient::create($request->validated());
-        return new PatientResource($Patient);
+        $patient = Patient::create($request->validated());
+        return new PatientResource($patient);
     }
 
    
