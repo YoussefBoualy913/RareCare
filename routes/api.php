@@ -2,9 +2,10 @@
 
 use App\Http\Controllers\Api\AiController ;
 use App\Http\Controllers\Api\PatientController ;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
-
+Route::post('/login',[AuthController::class,'login']);
 Route::post('patients/{patient}/generate',[AiController::class, 'generate']);
 Route::apiResource('patients',PatientController::class);

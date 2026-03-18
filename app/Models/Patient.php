@@ -20,4 +20,14 @@ class Patient extends Model
     protected $guarded = [
         'id'
     ];
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
 }
