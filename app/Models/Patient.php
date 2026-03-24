@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Traits\HasRoles;
 
 class Patient extends Authenticatable implements JWTSubject
-{
+{  
+     use HasRoles;
+     
      protected $fillable = [
         'name',
         'email',
@@ -37,6 +41,8 @@ class Patient extends Authenticatable implements JWTSubject
 
     public function getJWTCustomClaims()
     {
-        return [];
+        return [
+            'role' => 'admin'
+        ];
     }
 }
