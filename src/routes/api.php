@@ -9,5 +9,5 @@ use Illuminate\Support\Facades\Route;
 Route::post('login',[AuthController::class,'login']);
 Route::post('refresh',[AuthController::class,'refresh']);
 
-Route::apiResource('patients',PatientController::class)->middleware(['jwt']);
+Route::apiResource('patients',PatientController::class);
 Route::post('patients/{patient}/generate',[AiController::class, 'generate']);
